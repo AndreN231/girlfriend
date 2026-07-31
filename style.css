@@ -1,0 +1,658 @@
+/* ==========================================================================
+   Happy Girlfriends' Day - Pink & White Modern Romantic CSS
+   ========================================================================== */
+
+:root {
+  --color-pink-primary: #ff4b72;
+  --color-pink-light: #ff758c;
+  --color-pink-soft: #ffe3eb;
+  --color-pink-bg: #fff0f5;
+  --color-rose-gold: #ffb7c5;
+  --color-white: #ffffff;
+  --color-white-translucent: rgba(255, 255, 255, 0.88);
+  --color-text-dark: #4a202c;
+  --color-text-soft: #7a3e50;
+  
+  --font-serif: 'Dancing Script', 'Sacramento', cursive;
+  --font-sans: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  
+  --shadow-glow: 0 10px 30px rgba(255, 75, 114, 0.35);
+  --shadow-glass: 0 20px 40px rgba(74, 32, 44, 0.12);
+  --radius-card: 28px;
+  --radius-btn: 50px;
+  
+  --transition-smooth: all 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* Base Setup */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow-x: hidden;
+  font-family: var(--font-sans);
+  background-color: #ffd6e0;
+  color: var(--color-text-dark);
+}
+
+/* Background Design */
+.bg-wrapper {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.bg-image {
+  position: absolute;
+  top: -10px;
+  left: -10px;
+  width: calc(100% + 20px);
+  height: calc(100% + 20px);
+  background-size: cover;
+  background-position: center;
+  filter: blur(14px) brightness(0.9) saturate(1.2);
+  transform: scale(1.05);
+}
+
+.bg-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at center, rgba(255, 240, 245, 0.65) 0%, rgba(255, 183, 197, 0.85) 100%);
+}
+
+.floating-hearts-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.bg-heart {
+  position: absolute;
+  color: rgba(255, 117, 140, 0.35);
+  animation: floatUp 12s infinite linear;
+  font-size: 1.5rem;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(100vh) rotate(0deg) scale(0.8);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.7;
+  }
+  80% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateY(-10vh) rotate(360deg) scale(1.2);
+    opacity: 0;
+  }
+}
+
+/* Header Sound Control */
+.top-nav {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 100;
+}
+
+.sound-toggle {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
+  padding: 8px 16px;
+  border-radius: 30px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-text-dark);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  transition: var(--transition-smooth);
+}
+
+.sound-toggle:hover {
+  transform: scale(1.05);
+  background: #ffffff;
+}
+
+/* Container & Stages */
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.stage {
+  display: none;
+  width: 100%;
+  max-width: 600px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.stage.active {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Glassmorphism Cards */
+.glass-card {
+  background: var(--color-white-translucent);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-glass), inset 0 0 20px rgba(255, 255, 255, 0.5);
+  padding: 36px 28px;
+  width: 100%;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Polaroid Photo Styling */
+.polaroid-wrapper {
+  position: relative;
+  display: inline-block;
+  margin-bottom: 24px;
+}
+
+.polaroid-tape {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-3deg);
+  width: 90px;
+  height: 26px;
+  background: rgba(255, 255, 255, 0.65);
+  border: 1px dashed rgba(255, 117, 140, 0.4);
+  z-index: 10;
+  backdrop-filter: blur(4px);
+}
+
+.polaroid-frame {
+  background: #ffffff;
+  padding: 12px 12px 18px 12px;
+  border-radius: 12px;
+  box-shadow: 0 12px 25px rgba(74, 32, 44, 0.15);
+  transform: rotate(-1.5deg);
+  transition: var(--transition-smooth);
+}
+
+.polaroid-frame:hover {
+  transform: rotate(0deg) scale(1.03);
+}
+
+.polaroid-img {
+  width: 210px;
+  height: 280px;
+  object-fit: cover;
+  border-radius: 8px;
+  display: block;
+}
+
+.polaroid-caption {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  color: var(--color-pink-primary);
+  margin-top: 10px;
+  font-weight: 700;
+}
+
+/* Typography */
+.main-title {
+  font-family: var(--font-serif);
+  font-size: 2.8rem;
+  color: var(--color-pink-primary);
+  margin-bottom: 12px;
+  text-shadow: 0 2px 4px rgba(255, 75, 114, 0.15);
+}
+
+.subtitle {
+  font-size: 1.05rem;
+  color: var(--color-text-soft);
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+
+/* Instructions */
+.game-instructions {
+  background: rgba(255, 227, 235, 0.6);
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: left;
+}
+
+.instruction-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.95rem;
+  color: var(--color-text-dark);
+}
+
+.instruction-icon {
+  font-size: 1.3rem;
+}
+
+/* Buttons */
+.btn {
+  border: none;
+  outline: none;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  border-radius: var(--radius-btn);
+  padding: 16px 38px;
+  font-size: 1.15rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: var(--transition-smooth);
+  box-shadow: var(--shadow-glow);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--color-pink-primary) 0%, var(--color-pink-light) 100%);
+  color: var(--color-white);
+}
+
+.btn-primary:hover {
+  transform: translateY(-3deg) scale(1.03);
+  box-shadow: 0 14px 35px rgba(255, 75, 114, 0.5);
+}
+
+.pulse-btn {
+  animation: pulseGlow 2s infinite ease-in-out;
+}
+
+@keyframes pulseGlow {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 75, 114, 0.6);
+  }
+  70% {
+    box-shadow: 0 0 0 18px rgba(255, 75, 114, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 75, 114, 0);
+  }
+}
+
+/* ==========================================================================
+   STAGE 2: GAME STAGE STYLES
+   ========================================================================== */
+
+#game-stage {
+  max-width: 700px;
+}
+
+.glass-hud {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  border-radius: 20px;
+  padding: 16px 24px;
+  width: 100%;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: var(--shadow-glass);
+  border: 1.5px solid rgba(255, 255, 255, 0.8);
+}
+
+.hud-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hud-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--color-text-soft);
+  font-weight: 600;
+}
+
+.hud-value {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--color-pink-primary);
+}
+
+.combo-badge {
+  background: var(--color-pink-soft);
+  padding: 2px 10px;
+  border-radius: 12px;
+}
+
+.progress-bar-container {
+  flex: 1;
+  margin: 0 20px;
+  height: 18px;
+  background: #ffe3eb;
+  border-radius: 10px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.06);
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #ff758c 0%, #ff4b72 100%);
+  border-radius: 10px;
+  transition: width 0.3s ease-out;
+}
+
+.progress-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--color-text-dark);
+}
+
+.game-canvas-wrapper {
+  position: relative;
+  width: 100%;
+  height: 480px;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  border-radius: var(--radius-card);
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  box-shadow: var(--shadow-glass);
+  overflow: hidden;
+  touch-action: none;
+}
+
+#game-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.game-overlay-hint {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(255, 255, 255, 0.9);
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  color: var(--color-text-soft);
+  pointer-events: none;
+  opacity: 0.9;
+  animation: fadeInOut 3s infinite ease-in-out;
+}
+
+@keyframes fadeInOut {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+/* ==========================================================================
+   STAGE 3: PROPOSAL STAGE STYLES
+   ========================================================================== */
+
+.proposal-card {
+  padding: 40px 30px;
+  position: relative;
+}
+
+.proposal-photo .glow-frame {
+  box-shadow: 0 15px 35px rgba(255, 75, 114, 0.3);
+  position: relative;
+}
+
+.photo-flower-badge {
+  position: absolute;
+  bottom: -15px;
+  right: -15px;
+  font-size: 2.2rem;
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.15));
+}
+
+.proposal-title {
+  font-family: var(--font-serif);
+  font-size: 2.6rem;
+  color: var(--color-pink-primary);
+  margin-bottom: 18px;
+}
+
+.proposal-message {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: var(--color-text-dark);
+  margin-bottom: 32px;
+  text-align: center;
+}
+
+.proposal-question {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--color-pink-primary);
+  margin-top: 14px;
+  font-family: var(--font-serif);
+}
+
+.proposal-buttons-container {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  min-height: 70px;
+  width: 100%;
+}
+
+.btn-yes {
+  background: linear-gradient(135deg, #ff4b72 0%, #ff2a55 100%);
+  color: var(--color-white);
+  padding: 18px 46px;
+  font-size: 1.3rem;
+  z-index: 10;
+  transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.btn-yes:hover {
+  transform: scale(1.1);
+  box-shadow: 0 15px 40px rgba(255, 42, 85, 0.6);
+}
+
+.heartbeat-btn {
+  animation: heartbeat 1.5s infinite ease-in-out;
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+
+.btn-no {
+  background: #f0f0f0;
+  color: #777777;
+  padding: 14px 32px;
+  font-size: 1rem;
+  border: 1px solid #dddddd;
+  position: relative;
+  z-index: 9;
+  transition: left 0.2s ease, top 0.2s ease, transform 0.15s ease;
+}
+
+.btn-no.dodging {
+  position: fixed;
+  z-index: 9999;
+}
+
+/* MODAL STYLES */
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(74, 32, 44, 0.6);
+  backdrop-filter: blur(8px);
+  z-index: 2000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+.modal-backdrop.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.glass-modal {
+  background: #ffffff;
+  border-radius: var(--radius-card);
+  padding: 40px 30px;
+  max-width: 480px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 25px 60px rgba(0,0,0,0.25);
+  transform: scale(0.8);
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.modal-backdrop.show .glass-modal {
+  transform: scale(1);
+}
+
+.modal-hearts-sparkle {
+  font-size: 1.5rem;
+  margin-bottom: 10px;
+}
+
+.modal-title {
+  font-family: var(--font-serif);
+  font-size: 2.5rem;
+  color: var(--color-pink-primary);
+  margin-bottom: 10px;
+}
+
+.modal-text {
+  font-size: 1.05rem;
+  color: var(--color-text-soft);
+  margin-bottom: 24px;
+}
+
+.whatsapp-box {
+  background: var(--color-pink-soft);
+  padding: 20px;
+  border-radius: 20px;
+  margin-bottom: 20px;
+}
+
+.whatsapp-hint {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-text-dark);
+  margin-bottom: 12px;
+}
+
+.phone-input-group {
+  margin-bottom: 12px;
+}
+
+.phone-input {
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 1.5px solid var(--color-rose-gold);
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  outline: none;
+  text-align: center;
+}
+
+.phone-input:focus {
+  border-color: var(--color-pink-primary);
+}
+
+.btn-whatsapp {
+  background: #25d366;
+  color: white;
+  width: 100%;
+  padding: 14px;
+  font-size: 1.1rem;
+  box-shadow: 0 8px 20px rgba(37, 211, 102, 0.4);
+}
+
+.btn-whatsapp:hover {
+  background: #20ba5a;
+  transform: translateY(-2deg);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--color-text-soft);
+  box-shadow: none;
+  font-size: 0.95rem;
+  padding: 10px 20px;
+}
+
+.btn-secondary:hover {
+  color: var(--color-pink-primary);
+}
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+  .glass-card {
+    padding: 24px 18px;
+  }
+  .polaroid-img {
+    width: 170px;
+    height: 230px;
+  }
+  .main-title {
+    font-size: 2.2rem;
+  }
+  .proposal-title {
+    font-size: 2.1rem;
+  }
+  .game-canvas-wrapper {
+    height: 420px;
+  }
+}

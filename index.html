@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Girlfriends' Day! 🤍</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@400;500;600;700&family=Sacramento&display=swap" rel="stylesheet">
+  
+  <!-- Canvas Confetti CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Ambient Background Container -->
+  <div class="bg-wrapper">
+    <div class="bg-image" style="background-image: url('assets/bg.jpg');"></div>
+    <div class="bg-overlay"></div>
+    <div class="floating-hearts-bg" id="bg-floating-hearts"></div>
+  </div>
+
+  <!-- Audio Controls Header -->
+  <header class="top-nav">
+    <div class="sound-toggle" id="sound-toggle" title="Toggle Sound">
+      <span id="sound-icon">🔊</span> Sound
+    </div>
+  </header>
+
+  <main class="app-container">
+
+    <!-- STAGE 1: INTRO SCREEN -->
+    <section id="intro-stage" class="stage active">
+      <div class="card glass-card intro-card">
+        
+        <!-- Photo Frame -->
+        <div class="polaroid-wrapper">
+          <div class="polaroid-tape"></div>
+          <div class="polaroid-frame">
+            <img src="assets/bg.jpg" alt="Special Memory" class="polaroid-img">
+            <p class="polaroid-caption">Girlfriends' Day Special 🌸</p>
+          </div>
+        </div>
+
+        <h1 class="main-title">Let's play a game ✨</h1>
+        <p class="subtitle">A sweet surprise is waiting for you! Catch <strong>25 falling hearts</strong> in your bowl to reveal it. 💖</p>
+        
+        <div class="game-instructions">
+          <div class="instruction-item">
+            <span class="instruction-icon">🥣</span>
+            <span>Move your mouse or drag your finger to control the bowl.</span>
+          </div>
+          <div class="instruction-item">
+            <span class="instruction-icon">💖</span>
+            <span>Catch 25 hearts to win!</span>
+          </div>
+        </div>
+
+        <button id="start-btn" class="btn btn-primary pulse-btn">
+          <span>READY? 💖</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- STAGE 2: GAME SCREEN -->
+    <section id="game-stage" class="stage">
+      <div class="game-hud glass-hud">
+        <div class="hud-item">
+          <span class="hud-label">Hearts Caught</span>
+          <span class="hud-value" id="score-counter">0 / 25</span>
+        </div>
+        
+        <div class="progress-bar-container">
+          <div class="progress-bar-fill" id="progress-fill" style="width: 0%;"></div>
+          <div class="progress-text" id="progress-text">0%</div>
+        </div>
+
+        <div class="hud-item">
+          <span class="hud-label">Combo</span>
+          <span class="hud-value combo-badge" id="combo-counter">x1</span>
+        </div>
+      </div>
+
+      <div class="game-canvas-wrapper" id="game-canvas-wrapper">
+        <canvas id="game-canvas"></canvas>
+
+        <!-- Controls Guide Overlay for Mobile / Desktop -->
+        <div class="game-overlay-hint" id="game-overlay-hint">
+          <p>Move your bowl to catch the hearts! 🥣</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 3: PROPOSAL SCREEN -->
+    <section id="proposal-stage" class="stage">
+      <div class="card glass-card proposal-card">
+        
+        <!-- Decorative Photo Frame with Flowers -->
+        <div class="polaroid-wrapper proposal-photo">
+          <div class="polaroid-frame glow-frame">
+            <img src="assets/bg.jpg" alt="Our Special Photo" class="polaroid-img">
+            <div class="photo-flower-badge">🌷</div>
+          </div>
+        </div>
+
+        <h2 class="proposal-title">Happy Girlfriends’ Day. 🤍</h2>
+
+        <div class="proposal-message">
+          <p>I know this might be a little unexpected, but I really like you, and I’d love to make today a little more special.</p>
+          <p class="proposal-question">So… will you be my girlfriend? 🌷</p>
+        </div>
+
+        <!-- Interactive Proposal Buttons -->
+        <div class="proposal-buttons-container" id="proposal-buttons-container">
+          <button id="yes-btn" class="btn btn-yes heartbeat-btn">
+            <span>YES! 💖</span>
+          </button>
+          
+          <button id="no-btn" class="btn btn-no">
+            <span>No 😢</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- SUCCESS / ACCEPTANCE MODAL -->
+  <div class="modal-backdrop" id="success-modal">
+    <div class="modal-card glass-modal">
+      <div class="modal-hearts-sparkle">💖 ✨ 🌷 ✨ 💖</div>
+      <h2 class="modal-title">SHE SAID YES! 🎉🥰</h2>
+      <p class="modal-text">You just made me the happiest person in the world! ❤️</p>
+      
+      <div class="whatsapp-box">
+        <p class="whatsapp-hint">Send your answer on WhatsApp! 📲</p>
+        <div class="phone-input-group">
+          <input type="tel" id="whatsapp-num" placeholder="Enter recipient phone number (optional)" class="phone-input">
+        </div>
+        <button id="whatsapp-btn" class="btn btn-whatsapp">
+          <span>Send "YES!" on WhatsApp 💬</span>
+        </button>
+      </div>
+
+      <button id="replay-btn" class="btn btn-secondary">
+        <span>Play Again 🔄</span>
+      </button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
